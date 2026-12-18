@@ -20,7 +20,11 @@ var CFG = {
       { src: "coiffure/mariage/forth.jpeg", alt: "Chignon haut de mariée avec couronne dorée" },
       { src: "coiffure/mariage/first.jpeg", alt: "Coiffure de mariée réalisée pendant les préparatifs" }
     ],
-    "Artistes": [{}, {}, {}, {}],
+    "Artistes": [
+      { src: "coiffure/artist/1.png", alt: "Coiffure bouclée sur une tenue traditionnelle orange" },
+      { src: "coiffure/artist/2.png", alt: "Chignon artistique avec accessoires dorés" },
+      { src: "coiffure/artist/4.jpeg", alt: "Coiffure bouclée blonde réalisée au salon" }
+    ],
     "Coloration": [
       { src: "coiffure/coloration/1.jpeg", alt: "Coloration et coiffure" },
       { src: "coiffure/coloration/2.jpeg", alt: "Coloration et coiffure" },
