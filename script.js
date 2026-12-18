@@ -8,23 +8,32 @@ var CFG = {
   mapsQuery: "32.284932,-9.237102", // ou lien Google Maps du salon
   avatar: "logo.jpeg",              // logo principal
   makeup: [
-    { src: "makeup/1.jpeg", alt: "Maquillage de mariée avec un maquillage des yeux lumineux" },
-    { src: "makeup/3.jpeg", alt: "Maquillage de soirée avec un teint lumineux" }
+    { src: "makeup/first.jpeg", alt: "Maquillage de mariée avec une tenue traditionnelle verte et dorée" },
+    { src: "makeup/second.jpeg", alt: "Maquillage de mariée avec une tenue traditionnelle rouge et dorée" },
+    { src: "makeup/third.jpeg", alt: "Meryem réalisant un maquillage de mariée" },
+    { src: "makeup/forth.jpeg", alt: "Maquillage de mariée avec un maquillage des yeux lumineux" }
   ],
   hair: {
     "Mariage": [
-      { src: "coiffure/mariage/11.jpeg", alt: "Chignon de mariée blond avec accessoires dorés" },
-      { src: "coiffure/mariage/22.jpeg", alt: "Coiffure de mariée avec un chignon élégant" },
-      { src: "coiffure/mariage/33.jpeg", alt: "Coiffure de mariée avec de longues boucles brunes" },
-      { src: "coiffure/mariage/44.jpeg", alt: "Chignon de mariée orné de perles" }
+      { src: "coiffure/mariage/second.jpeg", alt: "Longue tresse de mariée sous une couronne dorée" },
+      { src: "coiffure/mariage/third.jpeg", alt: "Chignon de mariée avec voile vert et accessoires dorés" },
+      { src: "coiffure/mariage/forth.jpeg", alt: "Chignon haut de mariée avec couronne dorée" },
+      { src: "coiffure/mariage/first.jpeg", alt: "Coiffure de mariée réalisée pendant les préparatifs" }
     ],
     "Artistes": [{}, {}, {}, {}],
-    "Coloration": [{}, {}, {}, {}]
+    "Coloration": [
+      { src: "coiffure/coloration/1.jpeg", alt: "Coloration et coiffure" },
+      { src: "coiffure/coloration/2.jpeg", alt: "Coloration et coiffure" },
+      { src: "coiffure/coloration/3.jpeg", alt: "Coloration et coiffure" },
+      { src: "coiffure/coloration/4.jpeg", alt: "Coloration et coiffure" },
+      { src: "coiffure/coloration/5.jpeg", alt: "Coloration et coiffure" },
+      { src: "coiffure/coloration/6.jpeg", alt: "Coloration et coiffure" }
+    ]
   },
   videos: [
-    { label: "Vidéo makeup" },
-    { label: "Vidéo coiffure" }
-  ] // {src:"data:video/mp4..."}
+    { src: "evenement/mariage.mp4", label: "Mariage" },
+    { src: "evenement/fouzia.mp4", label: "Fouzia" }
+  ]
 };
 /* ======================== */
 
@@ -100,7 +109,13 @@ CFG.videos.forEach(function(v) {
   var d = document.createElement("div");
   d.className = "vid";
   if (v.src) {
-    d.innerHTML = '<video controls playsinline preload="metadata" src="' + v.src + '"></video>';
+    var player = document.createElement("video");
+    player.controls = true;
+    player.playsInline = true;
+    player.preload = "metadata";
+    player.src = v.src;
+    player.setAttribute("aria-label", v.label || "Vidéo");
+    d.appendChild(player);
   } else {
     d.innerHTML = '<div class="play"></div>';
   }
