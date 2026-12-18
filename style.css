@@ -1,0 +1,712 @@
+:root {
+  --bg: #f6f1ea;
+  --card: #fffdf9;
+  --ink: #1b1713;
+  --mute: #6f655a;
+  --gold: #a8812f;
+  --line: #e3d8c6;
+  --ph1: #e9dcc6;
+  --ph2: #d4bf9c;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e0c0a;
+    --card: #17140f;
+    --ink: #f3ece0;
+    --mute: #a79c8c;
+    --gold: #d4b06a;
+    --line: #2e271c;
+    --ph1: #2a2217;
+    --ph2: #463819;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e0c0a;
+  --card: #17140f;
+  --ink: #f3ece0;
+  --mute: #a79c8c;
+  --gold: #d4b06a;
+  --line: #2e271c;
+  --ph1: #2a2217;
+  --ph2: #463819;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Jost, system-ui, sans-serif;
+  font-weight: 300;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 0 20px 40px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  text-align: center;
+  padding: 0 0 28px;
+}
+
+.hero-cover {
+  --ring-size: clamp(72px, 22vw, 100px);
+  aspect-ratio: 2.5 / 1;
+  margin: 0 -20px clamp(52px, calc(11vw + 16px), 66px);
+  position: relative;
+  background: #0e0c0a;
+}
+
+.hero-cover img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.ring {
+  width: var(--ring-size);
+  height: var(--ring-size);
+  margin: 0;
+  border-radius: 50%;
+  padding: 3px;
+  position: absolute;
+  top: auto;
+  bottom: 0;
+  left: 50%;
+  transform: translate(-50%, 50%);
+  z-index: 1;
+  background: none;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, .55), 0 0 22px rgba(212, 176, 106, .4);
+}
+
+.ring:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(var(--gold), transparent 30%, var(--gold) 60%, transparent 85%, var(--gold));
+  animation: spin 5s linear infinite;
+}
+
+.ring div {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: var(--card);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font: italic 500 44px "Cormorant Garamond", serif;
+  color: var(--gold);
+  position: relative;
+  z-index: 1;
+}
+
+.ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.eyebrow {
+  letter-spacing: .32em;
+  font-size: 11px;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 400;
+}
+
+h1 {
+  font: 500 40px/1.1 "Cormorant Garamond", serif;
+  margin: 10px 0 8px;
+  letter-spacing: .02em;
+  background: linear-gradient(90deg, var(--ink) 20%, var(--gold) 50%, var(--ink) 80%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: fadeUp .9s .3s backwards, sweep 6s linear infinite;
+}
+
+.tag {
+  color: var(--mute);
+  font-size: 14px;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.orn {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  margin: 22px 0;
+  color: var(--gold);
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+.orn:before,
+.orn:after {
+  content: "";
+  height: 1px;
+  width: 56px;
+  background: var(--line);
+}
+
+.cta {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 1.5px solid var(--gold);
+  background: transparent;
+  color: var(--ink);
+  border-radius: 50px;
+  padding: 16px 12px;
+  font-weight: 500;
+  outline: 1px solid rgba(212, 176, 106, .35);
+  outline-offset: 4px;
+  transition: color .35s, transform .35s, box-shadow .35s;
+  animation: fadeUp .8s backwards;
+}
+
+.cta .btn:nth-child(1) { animation-delay: .6s; }
+.cta .btn:nth-child(2) { animation-delay: .75s; }
+.cta .btn:nth-child(3) { animation-delay: .9s; }
+.cta .btn:nth-child(4) { animation-delay: 1.05s; }
+
+.btn.wide {
+  grid-column: span 2;
+}
+
+.btn:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .45s cubic-bezier(.7, 0, .2, 1);
+}
+
+.btn:hover {
+  color: #16120b;
+  border-color: var(--gold);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 26px -8px rgba(212, 176, 106, .6);
+}
+
+.btn:hover:before {
+  transform: scaleX(1);
+}
+
+.btn:active {
+  transform: scale(.97);
+}
+
+.btn svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .4s;
+}
+
+.btn:hover svg {
+  transform: scale(1.2) rotate(-8deg);
+}
+
+.btn.main {
+  border-color: var(--gold);
+  grid-column: span 2;
+  font-weight: 500;
+  color: #16120b;
+  background: linear-gradient(110deg, #b8903c, #ecd59c, #b8903c);
+  background-size: 200% 100%;
+  animation: fadeUp .8s .6s backwards, sweep 4s linear infinite, glow 2.4s ease-in-out infinite;
+  font-size: 14px;
+  letter-spacing: .2em;
+}
+
+.btn.main:before {
+  background: rgba(255, 255, 255, .25);
+}
+
+.btn.main:after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 40%;
+  left: -60%;
+  z-index: -1;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .6), transparent);
+  transform: skewX(-20deg);
+  animation: shine 3.2s ease-in-out infinite;
+}
+
+section {
+  margin-top: 44px;
+}
+
+h2 {
+  font: 500 30px "Cormorant Garamond", serif;
+  text-align: center;
+}
+
+h2:after {
+  content: "";
+  display: block;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  margin: 10px auto 0;
+  transition: width 1.2s .3s;
+}
+
+.rv.on h2:after {
+  width: 70px;
+}
+
+.sub {
+  text-align: center;
+  color: var(--mute);
+  font-size: 13px;
+  margin: 4px 0 18px;
+}
+
+.tabs {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  flex: none;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--mute);
+  font: 400 12px Jost, sans-serif;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  border-radius: 40px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.tab:hover {
+  border-color: var(--gold);
+  color: var(--gold);
+}
+
+.tab[aria-selected="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.tab[aria-selected="true"]:hover {
+  color: var(--bg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.tile {
+  aspect-ratio: 4/5;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(150deg, var(--ph1), var(--ph2));
+  display: grid;
+  place-items: center;
+  transition: transform .45s, box-shadow .45s;
+}
+
+.tile:nth-child(3n+1) {
+  grid-row: span 1;
+}
+
+.tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .6s;
+}
+
+.tile:hover img {
+  transform: scale(1.05);
+}
+
+.tile span {
+  font: italic 500 15px "Cormorant Garamond", serif;
+  color: var(--gold);
+  opacity: .8;
+}
+
+.tile:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 35%, rgba(255, 255, 255, .28) 50%, transparent 65%);
+  transform: translateX(-100%);
+  animation: sheen 4s ease-in-out infinite;
+}
+
+.tile:after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 1px solid var(--gold);
+  opacity: 0;
+  transform: scale(1.08);
+  transition: .45s;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tile:hover:after {
+  opacity: .95;
+  transform: none;
+}
+
+.tile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, .5);
+}
+
+.vids {
+  display: grid;
+  gap: 10px;
+}
+
+.vid {
+  aspect-ratio: 16/10;
+  background: linear-gradient(150deg, var(--ph1), var(--ph2));
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform .5s;
+}
+
+.vid:hover {
+  transform: scale(1.02);
+}
+
+.vid video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.play {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  animation: ping 2s ease-out infinite;
+}
+
+.play:after {
+  content: "";
+  border-left: 14px solid currentColor;
+  border-top: 9px solid transparent;
+  border-bottom: 9px solid transparent;
+  margin-left: 4px;
+}
+
+.svc {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+
+.svc li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 2px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  transition: .35s;
+}
+
+.svc li:hover {
+  padding-left: 14px;
+  color: var(--gold);
+}
+
+.svc b {
+  font: 500 18px "Cormorant Garamond", serif;
+}
+
+.svc em {
+  color: var(--mute);
+  font-style: normal;
+  font-size: 13px;
+}
+
+.loc {
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 24px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.loc:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid var(--gold);
+  opacity: .4;
+  animation: twinkle 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.loc p {
+  color: var(--mute);
+  font-size: 14px;
+  margin: 6px 0 18px;
+}
+
+footer {
+  text-align: center;
+  color: var(--mute);
+  font-size: 11px;
+  letter-spacing: .2em;
+  text-transform: uppercase;
+  margin-top: 40px;
+}
+
+.rv {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: .8s;
+}
+
+.rv.on {
+  opacity: 1;
+  transform: none;
+}
+
+/* ===== Mouvement & ambiance ===== */
+body:before,
+body:after {
+  content: "";
+  position: fixed;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(212, 176, 106, .24), transparent 65%);
+  animation: float 9s ease-in-out infinite alternate;
+}
+
+body:before {
+  top: -150px;
+  right: -170px;
+}
+
+body:after {
+  bottom: -170px;
+  left: -190px;
+  animation-delay: -4s;
+}
+
+.dust {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.dust i {
+  position: absolute;
+  bottom: -10px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  box-shadow: 0 0 8px var(--gold);
+  animation: rise linear infinite;
+}
+
+.hero > * {
+  animation: fadeUp .9s backwards;
+}
+
+.hero > :nth-child(2) { animation-delay: .15s; }
+.hero > :nth-child(3) { animation-delay: .3s; }
+.hero > :nth-child(4) { animation-delay: .45s; }
+
+.mq {
+  overflow: hidden;
+  margin: 26px -20px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+}
+
+.mq-t {
+  display: flex;
+  width: max-content;
+  animation: marq 24s linear infinite;
+}
+
+.mq-t span {
+  font: italic 500 20px "Cormorant Garamond", serif;
+  color: var(--gold);
+  white-space: nowrap;
+  padding-right: 26px;
+}
+
+.rv:not(.on) .tile,
+.rv:not(.on) .svc li {
+  opacity: 0;
+}
+
+.rv.on .tile {
+  animation: tileIn .8s backwards;
+}
+
+.tile:nth-child(2) { animation-delay: .1s !important; }
+.tile:nth-child(3) { animation-delay: .2s !important; }
+.tile:nth-child(4) { animation-delay: .3s !important; }
+.tile:nth-child(5) { animation-delay: .4s !important; }
+.tile:nth-child(6) { animation-delay: .5s !important; }
+
+.rv.on .svc li {
+  animation: fadeUp .7s backwards;
+}
+
+.svc li:nth-child(2) { animation-delay: .1s !important; }
+.svc li:nth-child(3) { animation-delay: .2s !important; }
+.svc li:nth-child(4) { animation-delay: .3s !important; }
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(22px); }
+}
+
+@keyframes sweep {
+  to { background-position: -220% 0; }
+}
+
+@keyframes shine {
+  0%, 55% { left: -60%; }
+  100% { left: 130%; }
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(212, 176, 106, .55); }
+  50% { box-shadow: 0 0 0 12px rgba(212, 176, 106, 0); }
+}
+
+@keyframes float {
+  to { transform: translate(-40px, 50px) scale(1.15); }
+}
+
+@keyframes rise {
+  0% { transform: translateY(0); opacity: 0; }
+  15% { opacity: .7; }
+  100% { transform: translate(30px, -105vh); opacity: 0; }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: .45; }
+}
+
+@keyframes marq {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes tileIn {
+  from { opacity: 0; transform: scale(.9) translateY(24px); }
+}
+
+@keyframes sheen {
+  0%, 60% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+@keyframes ping {
+  0% { box-shadow: 0 0 0 0 rgba(212, 176, 106, .6); }
+  100% { box-shadow: 0 0 0 22px rgba(212, 176, 106, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *:before, *:after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .rv {
+    opacity: 1;
+    transform: none;
+  }
+  .rv:not(.on) .tile,
+  .rv:not(.on) .svc li {
+    opacity: 1;
+  }
+}
