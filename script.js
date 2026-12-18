@@ -7,9 +7,17 @@ var CFG = {
   address: "Hay Anas, Safi, Maroc",
   mapsQuery: "32.284932,-9.237102", // ou lien Google Maps du salon
   avatar: "logo.jpeg",              // logo principal
-  makeup: [{}, {}, {}, {}, {}, {}], // chaque {src:"data:image/..."} = une photo
+  makeup: [
+    { src: "makeup/1.jpeg", alt: "Maquillage de mariée avec un maquillage des yeux lumineux" },
+    { src: "makeup/3.jpeg", alt: "Maquillage de soirée avec un teint lumineux" }
+  ],
   hair: {
-    "Mariage": [{}, {}, {}, {}],
+    "Mariage": [
+      { src: "coiffure/mariage/11.jpeg", alt: "Chignon de mariée blond avec accessoires dorés" },
+      { src: "coiffure/mariage/22.jpeg", alt: "Coiffure de mariée avec un chignon élégant" },
+      { src: "coiffure/mariage/33.jpeg", alt: "Coiffure de mariée avec de longues boucles brunes" },
+      { src: "coiffure/mariage/44.jpeg", alt: "Chignon de mariée orné de perles" }
+    ],
     "Artistes": [{}, {}, {}, {}],
     "Coloration": [{}, {}, {}, {}]
   },
