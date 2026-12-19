@@ -116,10 +116,38 @@ CFG.videos.forEach(function(v) {
     var player = document.createElement("video");
     player.controls = true;
     player.playsInline = true;
+    player.muted = true;
+    player.loop = true;
     player.preload = "metadata";
     player.src = v.src;
     player.setAttribute("aria-label", v.label || "Vidéo");
     d.appendChild(player);
+
+    var status = document.createElement("span");
+    status.className = "video-status";
+    status.setAttribute("aria-live", "polite");
+    status.hidden = true;
+    d.appendChild(status);
+
+    player.addEventListener("error", function() {
+      status.textContent = "Impossible de charger cette vidéo.";
+      status.hidden = false;
+    });
+
+    var videoObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting && entry.intersectionRatio >= 0.6 &&
+            !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          player.play().catch(function() {
+            status.textContent = "Touchez la vidéo pour la lancer.";
+            status.hidden = false;
+          });
+        } else {
+          player.pause();
+        }
+      });
+    }, { threshold: [0, 0.6, 1] });
+    videoObserver.observe(player);
   } else {
     d.innerHTML = '<div class="play"></div>';
   }
