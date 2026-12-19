@@ -23,6 +23,7 @@ var CFG = {
     "Artistes": [
       { src: "coiffure/artist/1.png", alt: "Coiffure bouclée sur une tenue traditionnelle orange" },
       { src: "coiffure/artist/2.png", alt: "Chignon artistique avec accessoires dorés" },
+      { src: "coiffure/artist/3.jpeg", alt: "Coiffure bouclée sur une tenue traditionnelle rouge" },
       { src: "coiffure/artist/4.jpeg", alt: "Coiffure bouclée blonde réalisée au salon" }
     ],
     "Coloration": [
